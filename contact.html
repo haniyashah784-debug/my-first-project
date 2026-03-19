@@ -1,0 +1,1039 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us - Safira Hotel</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --primary-gold: #c9a96e;
+            --primary-gold-dark: #b89446;
+            --dark-bg: #1a1a1a;
+            --dark-section: #222222;
+            --light-bg: #f8f5f0;
+            --text-dark: #333333;
+            --text-light: #777777;
+            --text-white: #ffffff;
+            --border-light: #e5e5e5;
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            color: var(--text-dark);
+            line-height: 1.6;
+            background-color: var(--dark-bg);
+            overflow-x: hidden;
+        }
+
+        h1,
+        h2,
+        h3,
+        h4,
+        h5,
+        h6 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 600;
+            line-height: 1.3;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+            transition: var(--transition);
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 14px 30px;
+            background-color: var(--primary-gold);
+            color: white;
+            border: none;
+            border-radius: 4px;
+            font-weight: 600;
+            font-size: 14px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .btn:hover {
+            background-color: var(--primary-gold-dark);
+            transform: translateY(-2px);
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            border: 2px solid var(--primary-gold);
+            color: var(--primary-gold);
+        }
+
+        .btn-outline:hover {
+            background-color: var(--primary-gold);
+            color: white;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-subtitle {
+            font-size: 16px;
+            color: var(--primary-gold);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 10px;
+            font-weight: 600;
+            display: block;
+        }
+
+        .section-title {
+            font-size: 42px;
+            color: var(--light-bg);
+            position: relative;
+            display: inline-block;
+            padding-bottom: 20px;
+        }
+
+        .section-title:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background-color: var(--primary-gold);
+        }
+
+        /* Navigation */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 80px;
+            background-color: rgba(26, 26, 26, 0.95);
+            padding: 10px;
+            z-index: 1000;
+            transition: var(--transition);
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .navbar.scrolled {
+            padding: 15px 0;
+            background-color: rgba(26, 26, 26, 0.98);
+        }
+
+        .nav-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo a {
+            font-family: 'Playfair Display', serif;
+            font-size: 28px;
+            padding-top: 10px;
+            font-weight: 700;
+            color: #c9a962;
+            letter-spacing: 1px;
+            padding-bottom: -10px;
+        }
+
+        .logo span {
+            color: var(--primary-gold);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 40px;
+        }
+
+        .nav-links a {
+            color: white;
+            font-weight: 500;
+            font-size: 15px;
+            letter-spacing: 1px;
+            position: relative;
+            padding: 5px 0;
+        }
+
+        .nav-links a:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--primary-gold);
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover:after,
+        .nav-links a.active:after {
+            width: 100%;
+        }
+
+        .nav-links a.active {
+            color: var(--primary-gold);
+        }
+
+        .menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            cursor: pointer;
+            width: 30px;
+            height: 24px;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .menu-toggle span {
+            display: block;
+            height: 3px;
+            width: 100%;
+            background-color: white;
+            transition: var(--transition);
+        }
+
+        /* Page Header */
+        .page-header {
+            height: 60vh;
+            min-height: 500px;
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('https://safirahotel.uz/img/slider/sl3.webp');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            margin-top: 80px;
+            position: relative;
+        }
+
+        .page-header .container {
+            position: relative;
+            z-index: 2;
+        }
+
+        .decorative-lines {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .decorative-lines i {
+            display: block;
+            width: 2px;
+            height: 40px;
+            background-color: var(--primary-gold);
+        }
+
+        .decorative-lines i:nth-child(odd) {
+            height: 60px;
+        }
+
+        .page-header .subtitle {
+            font-size: 18px;
+            color: var(--primary-gold);
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            margin-bottom: 15px;
+        }
+
+        .page-header .title {
+            font-size: 60px;
+            color: white;
+            font-weight: 700;
+        }
+
+        /* Contact Section */
+        .contact-section {
+            padding: 100px 0;
+            background-color: var(--dark-section);
+        }
+
+        .contact-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: start;
+        }
+
+        .contact-info {
+            padding-right: 20px;
+        }
+
+        .contact-info .section-title {
+            font-size: 36px;
+            text-align: left;
+            color: var(--light-bg);
+            padding-bottom: 15px;
+            margin-bottom: 25px;
+        }
+
+        .contact-info .section-title:after {
+            left: 0;
+            transform: none;
+        }
+
+        .contact-info p {
+            font-size: 16px;
+            color: var(--text-light);
+            margin-bottom: 30px;
+            line-height: 1.8;
+        }
+
+        .contact-details {
+            margin-top: 40px;
+        }
+
+        .contact-item {
+            display: flex;
+            margin-bottom: 30px;
+            padding-bottom: 30px;
+            border-bottom: 1px solid var(--border-light);
+        }
+
+        .contact-item:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+
+        .contact-icon {
+            width: 60px;
+            height: 60px;
+            background-color: var(--light-bg);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 20px;
+            flex-shrink: 0;
+        }
+
+        .contact-icon i {
+            font-size: 24px;
+            color: var(--primary-gold);
+        }
+
+        .contact-text h4 {
+            font-size: 20px;
+            margin-bottom: 8px;
+            color: var(--light-bg);
+        }
+
+        .contact-text p,
+        .contact-text a {
+            font-size: 16px;
+            color: var(--text-light);
+            line-height: 1.6;
+        }
+
+        .contact-text a:hover {
+            color: var(--primary-gold);
+        }
+
+        .phone-number {
+            font-size: 22px;
+            color: var(--text-dark);
+            font-weight: 700;
+            display: block;
+            margin-top: 5px;
+        }
+
+        .phone-number:hover {
+            color: var(--primary-gold);
+        }
+
+        .social-contact {
+            margin-top: 40px;
+        }
+
+        .social-contact h4 {
+            font-size: 20px;
+            margin-bottom: 20px;
+            color: var(--light-bg);
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 15px;
+        }
+
+        .social-icons a {
+            width: 45px;
+            height: 45px;
+            background-color: var(--light-bg);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-dark);
+            font-size: 18px;
+            transition: var(--transition);
+        }
+
+        .social-icons a:hover {
+            background-color: var(--primary-gold);
+            color: white;
+            transform: translateY(-5px);
+        }
+
+        /* Contact Form */
+        .contact-form-container {
+            background-color: var(--light-bg);
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.08);
+        }
+
+        .contact-form h3 {
+            font-size: 28px;
+            margin-bottom: 10px;
+            color: var(--text-dark);
+        }
+
+        .contact-form>p {
+            color: var(--text-light);
+            margin-bottom: 30px;
+            font-size: 16px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 15px 20px;
+            border: 1px solid var(--border-light);
+            background-color: white;
+            border-radius: 4px;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 15px;
+            color: var(--text-dark);
+            transition: var(--transition);
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary-gold);
+            box-shadow: 0 0 0 2px rgba(201, 169, 110, 0.2);
+        }
+
+        textarea.form-control {
+            min-height: 150px;
+            resize: vertical;
+        }
+
+        .btn-submit {
+            width: 100%;
+            padding: 16px;
+            background-color: var(--primary-gold);
+            color: white;
+            border: none;
+            border-radius: 4px;
+            font-weight: 600;
+            font-size: 15px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: var(--transition);
+            margin-top: 10px;
+        }
+
+        .btn-submit:hover {
+            background-color: var(--primary-gold-dark);
+        }
+
+        /* Map Section */
+        .map-section {
+            padding: 0;
+            height: 500px;
+        }
+
+        .map-section iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+            display: block;
+        }
+
+        /* Contact Info Boxes */
+        .contact-boxes {
+            padding: 80px 0;
+            background-color: var(--dark-section);
+        }
+
+        .boxes-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+
+        .contact-box {
+            background-color: white;
+            padding: 40px 30px;
+            text-align: center;
+            border-radius: 8px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+            transition: var(--transition);
+        }
+
+        .contact-box:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.1);
+        }
+
+        .contact-box i {
+            font-size: 40px;
+            color: var(--primary-gold);
+            margin-bottom: 20px;
+        }
+
+        .contact-box h4 {
+            font-size: 20px;
+            margin-bottom: 15px;
+            color: var(--text-dark);
+        }
+
+        .contact-box p {
+            color: var(--text-light);
+            font-size: 15px;
+            margin-bottom: 10px;
+        }
+
+        /* Footer */
+        .footer {
+            background-color: var(--dark-bg);
+            color: #aaa;
+        }
+
+        .footer-content {
+            padding: 80px 0 50px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 50px;
+        }
+
+        .footer-col h3 {
+            color: white;
+            font-size: 20px;
+            margin-bottom: 25px;
+            position: relative;
+            padding-bottom: 15px;
+        }
+
+        .footer-col h3:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 50px;
+            height: 2px;
+            background-color: var(--primary-gold);
+        }
+
+        .footer-col p {
+            font-size: 15px;
+            line-height: 1.8;
+            margin-bottom: 20px;
+        }
+
+        .footer-col ul li {
+            margin-bottom: 12px;
+        }
+
+        .footer-col ul li a:hover {
+            color: var(--primary-gold);
+            padding-left: 5px;
+        }
+
+        .footer-contact p {
+            margin-bottom: 10px;
+        }
+
+        .footer-contact .phone-number {
+            color: var(--primary-gold);
+            font-size: 18px;
+            font-weight: 600;
+        }
+
+        .footer-bottom {
+            padding: 25px 0;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            text-align: center;
+        }
+
+        .footer-bottom p {
+            font-size: 14px;
+        }
+
+        .footer-bottom a {
+            color: var(--primary-gold);
+        }
+
+        /* Responsive */
+        @media (max-width: 992px) {
+            .contact-content {
+                grid-template-columns: 1fr;
+                gap: 50px;
+            }
+
+            .boxes-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .footer-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .page-header .title {
+                font-size: 50px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .menu-toggle {
+                display: flex;
+            }
+
+            .nav-links {
+                position: fixed;
+                top: 80px;
+                left: 0;
+                width: 100%;
+                background-color: var(--dark-bg);
+                flex-direction: column;
+                align-items: center;
+                padding: 30px 0;
+                gap: 25px;
+                transform: translateY(-100%);
+                opacity: 0;
+                visibility: hidden;
+                transition: var(--transition);
+                box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+            }
+
+            .nav-links.active {
+                transform: translateY(0);
+                opacity: 1;
+                visibility: visible;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+                gap: 15px;
+            }
+
+            .boxes-grid {
+                grid-template-columns: 1fr;
+                max-width: 500px;
+                margin: 0 auto;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+
+            .page-header {
+                height: 50vh;
+                min-height: 400px;
+            }
+
+            .page-header .title {
+                font-size: 40px;
+            }
+
+            .contact-form-container {
+                padding: 30px 25px;
+            }
+
+            .map-section {
+                height: 400px;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .section-title {
+                font-size: 32px;
+            }
+
+            .contact-info .section-title {
+                font-size: 28px;
+            }
+
+            .page-header .title {
+                font-size: 36px;
+            }
+
+            .page-header .subtitle {
+                font-size: 16px;
+                letter-spacing: 2px;
+            }
+
+            .contact-item {
+                flex-direction: column;
+            }
+
+            .contact-icon {
+                margin-right: 0;
+                margin-bottom: 15px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="container">
+            <div class="nav-content">
+                <div class="logo">
+                    <a href="#" class="logo" style="font-size: 30px;">OAKS. <div style="font-size: 8px;">
+                            Hotels, Resorts & Suites
+                        </div></a>
+                </div>
+                <div class="nav-links" id="navLinks">
+                    <a href="index (2).html">Home</a>
+                    <a href="about.html">About Us</a>
+                    <a href="rooms .html">Rooms</a>
+                    <a href="contact.html" class="active">Contact</a>
+                </div>
+                <button class="menu-toggle" id="menuToggle">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <header class="page-header">
+        <div class="container">
+            <div class="decorative-lines">
+                <i></i><i></i><i></i><i></i><i></i>
+            </div>
+            <h4 class="subtitle">Get in Touch</h4>
+            <h1 class="title">Contact Us</h1>
+        </div>
+    </header>
+
+    <!-- Contact Info Boxes -->
+    <section class="contact-boxes">
+        <div class="container">
+            <div class="boxes-grid">
+                <div class="contact-box">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <h4>Our Location</h4>
+                    <p>Garden Cross Road, Opposite Ibn Battuta Mall</p>
+                    <p>Dubai close to Interchange 6,</p>
+                    <p>Sheikh Zayed Road 211508</p>
+                </div>
+                <div class="contact-box">
+                    <i class="fas fa-phone-alt"></i>
+                    <h4>Phone Number</h4>
+                    <p>Reservations & Inquiries</p>
+                    <a href="tel:+998918211112" class="phone-number">+971 4 444 0000</a>
+                </div>
+                <div class="contact-box">
+                    <i class="fas fa-envelope"></i>
+                    <h4>Email Address</h4>
+                    <p>General Inquiries</p>
+                    <a href="mailto:res.oibn@oakshotels.com">res.oibn@oakshotels.com</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact-section">
+        <div class="container">
+            <div class="contact-content">
+                <div class="contact-info">
+                    <div class="section-subtitle">Contact Information</div>
+                    <h2 class="section-title">Get in Touch With Us</h2>
+                    <p>We are always ready to help you with any questions, booking inquiries, or special requests. Our
+                        team is dedicated to providing you with the best possible service during your stay at Safira
+                        Hotel.</p>
+
+                    <div class="contact-details">
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <i class="fas fa-map-marker-alt"></i>
+                            </div>
+                            <div class="contact-text">
+                                <h4>Hotel Address</h4>
+                                <p>Garden Cross Road, Opposite Ibn Battuta Mall, Dubai (close to Interchange 6, Sheikh
+                                    Zayed Road) 211508.</p>
+                            </div>
+                        </div>
+
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <i class="fas fa-phone-alt"></i>
+                            </div>
+                            <div class="contact-text">
+                                <h4>Phone Number</h4>
+                                <p>For reservations and inquiries</p>
+                                <a href="tel:+998918211112" class="phone-number">+971 4 444 0000</a>
+                            </div>
+                        </div>
+
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <i class="fas fa-envelope"></i>
+                            </div>
+                            <div class="contact-text">
+                                <h4>Email Address</h4>
+                                <p>For general inquiries and information</p>
+                                <a href="mailto:res.oibn@oakshotels.comz">res.oibn@oakshotels.com</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="social-contact">
+                        <h4>Follow Us</h4>
+                        <div class="social-icons">
+                            <a href="#"><i class="fab fa-facebook-f"></i></a>
+                            <a href="#"><i class="fab fa-instagram"></i></a>
+                            <a href="#"><i class="fab fa-twitter"></i></a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="contact-form-container">
+                    <div class="contact-form">
+                        <div class="section-subtitle">Send a Message</div>
+                        <h3>Contact Form</h3>
+                        <p>Fill out the form below and we'll get back to you as soon as possible.</p>
+
+                        <form id="contactForm">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <input type="text" class="form-control" placeholder="Your Name" required>
+                                </div>
+                                <div class="form-group">
+                                    <input type="email" class="form-control" placeholder="Your Email" required>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <input type="tel" class="form-control" placeholder="Phone Number" required>
+                            </div>
+
+                            <div class="form-group">
+                                <input type="text" class="form-control" placeholder="Subject" required>
+                            </div>
+
+                            <div class="form-group">
+                                <textarea class="form-control" placeholder="Your Message" rows="5" required></textarea>
+                            </div>
+
+                            <button type="submit" class="btn-submit">SEND MESSAGE</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Map Section -->
+    <section class="map-section">
+        <iframe
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3056.567890123456!2d64.67890123456789!3d40.12345678901234!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zNDDCsDA3JzI0LjQiTiA2NMKwNDAnNDQuMCJF!5e0!3m2!1sen!2suz!4v1620000000000!5m2!1sen!2suz"
+            width="100%" height="500" style="border:0;" allowfullscreen="" loading="lazy"
+            title="OAKS. Hotel Location"></iframe>
+    </section>
+
+    <!-- Business Hours Section -->
+    <section class="contact-boxes">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-subtitle">Our Schedule</div>
+                <h2 class="section-title">Business Hours</h2>
+            </div>
+
+            <div class="boxes-grid">
+                <div class="contact-box">
+                    <i class="far fa-clock"></i>
+                    <h4>Reception</h4>
+                    <p>24 Hours / 7 Days</p>
+                    <p>Our reception is always open to assist you</p>
+                </div>
+                <div class="contact-box">
+                    <i class="fas fa-concierge-bell"></i>
+                    <h4>Check-in / Check-out</h4>
+                    <p>Check-in: 2:00 PM</p>
+                    <p>Check-out: 12:00 PM</p>
+                </div>
+                <div class="contact-box">
+                    <i class="fas fa-utensils"></i>
+                    <h4>Restaurant Hours</h4>
+                    <p>Breakfast: 7:00 AM - 10:30 AM</p>
+                    <p>Lunch & Dinner: 12:00 PM - 10:00 PM</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="container">
+                <div class="footer-grid">
+                    <div class="footer-col">
+                        <h3>About OAKS. Hotel</h3>
+                        <p>Step into a world inspired by one of history's greatest adventurers. The intricate
+                            architecture and design here draws from Ibn Battuta's incredible travels, creating a hotel
+                            that's as much about discovery as it is about comfort.</p>
+                        <div style="margin-top: 20px;">
+                            <a href="contact.html" class="btn btn-outline">Contact Us</a>
+                        </div>
+                    </div>
+                    <div class="footer-col">
+                        <h3>Quick Links</h3>
+                        <ul>
+                            <li><a href="index (2).html">Home</a></li>
+                            <li><a href="about.html">About Us</a></li>
+                            <li><a href="rooms .html">Rooms </a></li>
+                            <li><a href="contact.html">Contact</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-col">
+                        <h3>Contact Information</h3>
+                        <p>Garden Cross Road, Opposite Ibn Battuta Mall, Dubai (close to Interchange 6, Sheikh Zayed
+                            Road) 211508.</p>
+                        <div class="footer-contact">
+                            <a href="tel:+998918211112" class="phone-number">+971 4 444 0000</a>
+                            <p>res.oibn@oakshotels.com</p>
+                        </div>
+                        <div class="social-links" style="margin-top: 20px; display: flex; gap: 15px;">
+                            <a href="#" style="color: #aaa; font-size: 18px;"><i class="fab fa-facebook-f"></i></a>
+                            <a href="#" style="color: #aaa; font-size: 18px;"><i class="fab fa-instagram"></i></a>
+                            <a href="#" style="color: #aaa; font-size: 18px;"><i class="fab fa-twitter"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <div class="container">
+                <p>© 2023 OAKS. Hotel. All Rights Reserved. | Created by <a href="https://smmak.uz">SMMak</a></p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile menu toggle
+        const menuToggle = document.getElementById('menuToggle');
+        const navLinks = document.getElementById('navLinks');
+        const navbar = document.getElementById('navbar');
+
+        menuToggle.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+            menuToggle.classList.toggle('active');
+        });
+
+        // Navbar scroll effect
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 100) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // Close mobile menu when clicking a link
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('active');
+                menuToggle.classList.remove('active');
+            });
+        });
+
+        // Contact form submission
+        const contactForm = document.getElementById('contactForm');
+        contactForm.addEventListener('submit', function (e) {
+            e.preventDefault();
+
+            // Get form values
+            const name = this.querySelector('input[type="text"]').value;
+            const email = this.querySelector('input[type="email"]').value;
+            const phone = this.querySelector('input[type="tel"]').value;
+            const subject = this.querySelectorAll('input[type="text"]')[1]?.value || '';
+            const message = this.querySelector('textarea').value;
+
+            // In a real application, you would send this data to a server
+            // For now, we'll just show a success message
+            alert(`Thank you ${name}! Your message has been sent. We'll get back to you soon at ${email}.`);
+
+            // Reset form
+            this.reset();
+        });
+
+        // Contact box hover animations
+        document.querySelectorAll('.contact-box').forEach(box => {
+            box.addEventListener('mouseenter', function () {
+                this.style.transform = 'translateY(-10px)';
+            });
+
+            box.addEventListener('mouseleave', function () {
+                this.style.transform = 'translateY(0)';
+            });
+        });
+    </script>
+</body>
+
+</html>
